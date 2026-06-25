@@ -42,7 +42,7 @@ export default function AttendanceAlerter() {
 
   const fetchAttendance = async (studentId) => {
     try {
-      const API_URL = import.meta.env.VITE_API_URL || "http://localhost:5000";
+      const API_URL = import.meta.env.VITE_API_URL || "";
       const res = await axios.get(`${API_URL}/api/attendance?studentId=${studentId}`);
       if (res.data.success) {
         setAttendance(res.data.attendance);
@@ -79,7 +79,7 @@ export default function AttendanceAlerter() {
     }
 
     try {
-      const API_URL = import.meta.env.VITE_API_URL || "http://localhost:5000";
+      const API_URL = import.meta.env.VITE_API_URL || "";
       const response = await axios.post(`${API_URL}/api/attendance`, {
         studentId,
         studentName,

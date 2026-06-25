@@ -22,7 +22,7 @@ export default function Dashboard() {
 
     const fetchData = async () => {
       try {
-        const API_URL = import.meta.env.VITE_API_URL || "http://localhost:5000";
+        const API_URL = import.meta.env.VITE_API_URL || "";
         
         // Fetch student profile details
         const studentRes = await axios.get(`${API_URL}/api/student/${studentId}`);

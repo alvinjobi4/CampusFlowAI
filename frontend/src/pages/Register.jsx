@@ -43,7 +43,7 @@ export default function Register() {
         .map((s) => s.trim())
         .filter((s) => s.length > 0);
 
-      const API_URL = import.meta.env.VITE_API_URL || "http://localhost:5000";
+      const API_URL = import.meta.env.VITE_API_URL || "";
       const response = await axios.post(`${API_URL}/api/register`, {
         name: formData.name,
         branch: formData.branch,

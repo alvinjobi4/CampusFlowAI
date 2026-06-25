@@ -46,7 +46,7 @@ export default function DeadlineManager() {
 
   const fetchDeadlines = async (studentId) => {
     try {
-      const API_URL = import.meta.env.VITE_API_URL || "http://localhost:5000";
+      const API_URL = import.meta.env.VITE_API_URL || "";
       const res = await axios.get(`${API_URL}/api/deadlines?studentId=${studentId}`);
       if (res.data.success) {
         setDeadlines(res.data.deadlines);
@@ -79,7 +79,7 @@ export default function DeadlineManager() {
     const email = localStorage.getItem("studentEmail");
 
     try {
-      const API_URL = import.meta.env.VITE_API_URL || "http://localhost:5000";
+      const API_URL = import.meta.env.VITE_API_URL || "";
       const response = await axios.post(`${API_URL}/api/deadlines`, {
         studentId,
         studentName,
