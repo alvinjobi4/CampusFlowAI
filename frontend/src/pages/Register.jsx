@@ -35,6 +35,32 @@ export default function Register() {
     setLoginData({ ...loginData, [e.target.name]: e.target.value });
   };
 
+  const saveStudentSession = (student, fallbackSubjects) => {
+    localStorage.setItem("studentId", student.id);
+    localStorage.setItem("studentName", student.name);
+    localStorage.setItem("studentPhone", student.phone);
+    localStorage.setItem("studentEmail", student.email);
+
+    let subjectsArray = fallbackSubjects || [];
+    if (student.subjects) {
+      if (typeof student.subjects === "string") {
+        try {
+          subjectsArray = JSON.parse(student.subjects);
+        } catch (e) {
+          // If JSON.parse fails, try comma split in case of comma-separated string
+          try {
+            subjectsArray = student.subjects.split(",").map(s => s.trim()).filter(s => s.length > 0);
+          } catch (_) {
+            subjectsArray = [];
+          }
+        }
+      } else if (Array.isArray(student.subjects)) {
+        subjectsArray = student.subjects;
+      }
+    }
+    localStorage.setItem("studentSubjects", JSON.stringify(subjectsArray));
+  };
+
   const handleRegisterSubmit = async (e) => {
     e.preventDefault();
     setLoading(true);
@@ -62,11 +88,7 @@ export default function Register() {
 
       if (response.data.success) {
         const { student } = response.data;
-        localStorage.setItem("studentId", student.id);
-        localStorage.setItem("studentName", student.name);
-        localStorage.setItem("studentPhone", student.phone);
-        localStorage.setItem("studentEmail", student.email);
-        localStorage.setItem("studentSubjects", JSON.stringify(student.subjects || subjectsArray));
+        saveStudentSession(student, subjectsArray);
         navigate("/dashboard");
       } else {
         throw new Error(response.data.error || "Registration failed");
@@ -97,11 +119,7 @@ export default function Register() {
 
       if (response.data.success) {
         const { student } = response.data;
-        localStorage.setItem("studentId", student.id);
-        localStorage.setItem("studentName", student.name);
-        localStorage.setItem("studentPhone", student.phone);
-        localStorage.setItem("studentEmail", student.email);
-        localStorage.setItem("studentSubjects", JSON.stringify(student.subjects || []));
+        saveStudentSession(student, []);
         navigate("/dashboard");
       } else {
         throw new Error(response.data.error || "Login failed");
