@@ -10,12 +10,14 @@ export default function Navbar() {
     const name = localStorage.getItem("studentName");
     if (name) {
       setStudentName(name);
+    } else {
+      setStudentName("");
     }
   }, [location]);
 
   const handleLogout = () => {
-    localStorage.removeItem("studentId");
-    localStorage.removeItem("studentName");
+    localStorage.clear();
+    setStudentName("");
     navigate("/");
   };
 

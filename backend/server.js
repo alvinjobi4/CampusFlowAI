@@ -48,6 +48,23 @@ app.post("/api/register", async (req, res) => {
   try {
     const { name, branch, year, phone, email, subjects } = req.body;
 
+    // Check if user already exists (same name, email, and phone)
+    const { data: existing, error: checkError } = await supabase
+      .from("students")
+      .select("*")
+      .eq("email", email)
+      .eq("phone", phone)
+      .eq("name", name);
+
+    if (checkError) throw checkError;
+
+    if (existing && existing.length > 0) {
+      return res.status(400).json({
+        success: false,
+        error: "Account already exists with this name, email, and phone number! Please log in instead."
+      });
+    }
+
     const { data, error } = await supabase
       .from("students")
       .insert([{ name, branch, year, phone, email, subjects }])
@@ -57,6 +74,32 @@ app.post("/api/register", async (req, res) => {
     if (error) throw error;
 
     res.json({ success: true, student: data });
+  } catch (err) {
+    res.status(500).json({ success: false, error: err.message });
+  }
+});
+
+// Student Login Route
+app.post("/api/login", async (req, res) => {
+  try {
+    const { email, phone } = req.body;
+
+    const { data, error } = await supabase
+      .from("students")
+      .select("*")
+      .eq("email", email)
+      .eq("phone", phone);
+
+    if (error) throw error;
+
+    if (!data || data.length === 0) {
+      return res.status(404).json({
+        success: false,
+        error: "No account found with this email and phone number. Please register."
+      });
+    }
+
+    res.json({ success: true, student: data[0] });
   } catch (err) {
     res.status(500).json({ success: false, error: err.message });
   }
